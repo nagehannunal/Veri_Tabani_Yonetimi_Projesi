@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Siparişler / Kasa</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+    <div class="menu">
+        <h2>Restoran</h2>
+        <p>{{ session['ad'] }} - {{ session['rol'] }}</p>
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Kasa' %}
+            <p><a href="/index.html">Genel Bakış</a></p>
+            <p><a href="/siparisler.html">Siparişler / Kasa</a></p>
+            <p><a href="/masalar.html">Masalar</a></p>
+            <p><a href="/rezervasyonlar">Rezervasyonlar</a></p>
+            <p><a href="/raporlar.html">Raporlar</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Mutfak' %}
+            <p><a href="/mutfak.html">Mutfak</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' %}
+            <p><a href="/menu.html">Menü Yönetimi</a></p>
+        {% endif %}
+
+        <form action="/cikis" method="post">
+            <button>Çıkış yap</button>
+        </form>
+    </div>
+
+    <main class="icerik">
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <h1>Siparişler / Kasa</h1>
+
+        <p><a href="/siparisler.html">Listeyi Yenile</a></p>
+
+        <div class="siparisler-yonetim">
+
+            {% for id, masa, toplam, durum, tarih in siparisler %}
+
+                <div class="siparis-karti">
+
+                    <h3>Masa {{ masa }}</h3>
+
+                    {% if durum == 'Hazir' %}
+                        <p class="durum">Hazır</p>
+
+                    {% elif durum == 'Hazirlaniyor' %}
+                        <p class="durum">Hazırlanıyor</p>
+
+                    {% else %}
+                        <p class="durum">Bekliyor</p>
+                    {% endif %}
+
+                    <p class="siparis-no">Sipariş #{{ id }}</p>
+
+                    <ul class="siparis-urun-listesi">
+
+                        {% for siparis_id, ad, adet, fiyat in detaylar %}
+
+                            {% if siparis_id == id %}
+
+                                <li>
+                                    {{ adet }} x {{ ad }}
+                                    <span>{{ adet * fiyat }} ₺</span>
+                                </li>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </ul>
+
+                    <strong>Toplam: {{ toplam }} ₺</strong>
+
+                    {% if durum == 'Hazir' %}
+
+                        <form action="/ode/{{ id }}" method="post">
+
+                            <label>Ödeme Türü</label>
+
+                            <select name="odeme" class="odeme-secim">
+
+                                <option value="Nakit">Nakit</option>
+                                <option value="KrediKarti">Kredi Kartı</option>
+                                <option value="Online">Online</option>
+
+                            </select>
+
+                            <button class="btn-tamamla">
+                                Teslim Edildi &amp; Öde
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <p>Mutfak bekleniyor.</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <p>Aktif sipariş yok.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

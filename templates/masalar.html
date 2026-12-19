@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Masa Yönetimi</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+    <div class="menu">
+        <h2>Restoran</h2>
+        <p>{{ session['ad'] }} - {{ session['rol'] }}</p>
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Kasa' %}
+            <p><a href="/index.html">Genel Bakış</a></p>
+            <p><a href="/siparisler.html">Siparişler / Kasa</a></p>
+            <p><a href="/masalar.html">Masalar</a></p>
+            <p><a href="/rezervasyonlar">Rezervasyonlar</a></p>
+            <p><a href="/raporlar.html">Raporlar</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Mutfak' %}
+            <p><a href="/mutfak.html">Mutfak</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' %}
+            <p><a href="/menu.html">Menü Yönetimi</a></p>
+        {% endif %}
+
+        <form action="/cikis" method="post">
+            <button>Çıkış yap</button>
+        </form>
+    </div>
+
+    <main class="icerik">
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <h1>Masa Yönetimi</h1>
+
+        <div class="ozetler">
+
+            <div class="ozet">
+                <h3>Toplam Masa</h3>
+                <p>{{ toplam }}</p>
+            </div>
+
+            <div class="ozet">
+                <h3>Dolu Masa</h3>
+                <p>{{ dolu }}</p>
+            </div>
+
+            <div class="ozet">
+                <h3>Boş Masa</h3>
+                <p>{{ bos }}</p>
+            </div>
+
+            <div class="ozet">
+                <h3>Rezervasyonlu Masa</h3>
+                <p>{{ rezerve }}</p>
+            </div>
+
+        </div>
+
+        <p>QR adresi: {{ ag_adresi }}</p>
+
+        <div class="masalar">
+
+            {% for id, no, kapasite, durum, qr in masalar %}
+
+                <div class="masa">
+
+                    <h3>Masa {{ no }}</h3>
+                    <p>{{ kapasite }} kişilik</p>
+
+                    {% if durum == 'Bos' %}
+                        <span class="bos">Boş</span>
+
+                    {% elif durum == 'Dolu' %}
+                        <span class="dolu">Dolu</span>
+
+                    {% else %}
+                        <span class="rezerve">Rezerve</span>
+                    {% endif %}
+
+                    <img class="qr" src="/qr/{{ id }}" alt="Masa QR kodu">
+
+                    <a href="/musteri/{{ id }}" target="_blank" rel="noopener">
+                        Müşteri menüsünü aç
+                    </a>
+
+                    <p>
+                        <a href="/qr/{{ id }}" download="masa-{{ no }}.png">
+                            QR kodu indir
+                        </a>
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ürün Düzenle</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+    <div class="menu">
+        <h2>Restoran</h2>
+        <p>{{ session['ad'] }} - {{ session['rol'] }}</p>
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Kasa' %}
+            <p><a href="/index.html">Genel Bakış</a></p>
+            <p><a href="/siparisler.html">Siparişler / Kasa</a></p>
+            <p><a href="/masalar.html">Masalar</a></p>
+            <p><a href="/rezervasyonlar">Rezervasyonlar</a></p>
+            <p><a href="/raporlar.html">Raporlar</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Mutfak' %}
+            <p><a href="/mutfak.html">Mutfak</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' %}
+            <p><a href="/menu.html">Menü Yönetimi</a></p>
+        {% endif %}
+
+        <form action="/cikis" method="post">
+            <button>Çıkış yap</button>
+        </form>
+    </div>
+
+    <main class="icerik">
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <h1>Ürün Düzenle</h1>
+
+        <div class="urun_yonetimi">
+
+            <form class="urun_ekleme" method="post">
+
+                <div class="alan">
+
+                    <label>Ürün Adı</label>
+
+                    <input name="urun_adi"
+                           value="{{ urun.urunAdi }}" maxlength="150" required>
+
+                </div>
+
+                <div class="alan">
+
+                    <label>Kategori</label>
+
+                    <select name="kategori" required>
+
+                        {% for kategori in kategoriler %}
+
+                            <option value="{{ kategori.kategoriID }}"
+                                {% if kategori.kategoriID == urun.kategoriID %}
+                                    selected
+                                {% endif %}>
+
+                                {{ kategori.kategoriAdi }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="alan">
+
+                    <label>Fiyat</label>
+
+                    <input type="number" name="urun_fiyati"
+                           step="0.01" min="0.01" max="99999999.99"
+                           value="{{ urun.fiyat }}" required>
+
+                </div>
+
+                <div class="alan">
+
+                    <label>Açıklama</label>
+
+                    <textarea name="urun_aciklamasi" maxlength="300">{{ urun.aciklama or '' }}</textarea>
+
+                </div>
+
+                <div class="alan">
+
+                    <label>Görsel Dosya Adı</label>
+
+                    <input name="foto" maxlength="255"
+                           value="{{ urun.fotoUrl or '' }}">
+
+                </div>
+
+                <button>Değişiklikleri Kaydet</button>
+
+            </form>
+
+        </div>
+
+        <p><a href="/menu.html">Menüye Dön</a></p>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Genel Bakış</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+    <div class="menu">
+        <h2>Restoran</h2>
+        <p>{{ session['ad'] }} - {{ session['rol'] }}</p>
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Kasa' %}
+            <p><a href="/index.html">Genel Bakış</a></p>
+            <p><a href="/siparisler.html">Siparişler / Kasa</a></p>
+            <p><a href="/masalar.html">Masalar</a></p>
+            <p><a href="/rezervasyonlar">Rezervasyonlar</a></p>
+            <p><a href="/raporlar.html">Raporlar</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Mutfak' %}
+            <p><a href="/mutfak.html">Mutfak</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' %}
+            <p><a href="/menu.html">Menü Yönetimi</a></p>
+        {% endif %}
+
+        <form action="/cikis" method="post">
+            <button>Çıkış yap</button>
+        </form>
+    </div>
+
+    <main class="icerik">
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <h1>Genel Bakış</h1>
+
+        <div class="ozetler">
+
+            <div class="ozet">
+                <h3>Günlük Ciro</h3>
+                <p>{{ ciro }} ₺</p>
+            </div>
+
+            <div class="ozet">
+                <h3>Aktif Sipariş</h3>
+                <p>{{ aktif }}</p>
+            </div>
+
+            <div class="ozet">
+                <h3>Toplam Masa</h3>
+                <p>{{ masalar|length }}</p>
+            </div>
+
+            <div class="ozet">
+                <h3>Dolu Masa</h3>
+                <p>{{ dolu }}</p>
+            </div>
+
+        </div>
+
+        <h2>Masalar</h2>
+
+        <div class="masalar">
+
+            {% for id, no, kapasite, durum, qr in masalar %}
+
+                <div class="masa">
+
+                    <h3>Masa {{ no }}</h3>
+                    <p>{{ kapasite }} kişilik</p>
+
+                    {% if durum == 'Bos' %}
+                        <span class="bos">Boş</span>
+
+                    {% elif durum == 'Dolu' %}
+                        <span class="dolu">Dolu</span>
+
+                    {% else %}
+                        <span class="rezerve">Rezerve</span>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

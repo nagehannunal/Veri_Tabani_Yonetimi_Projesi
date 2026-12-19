@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Restoran Menü</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="musteri_body">
+
+    <header class="musteri_baslik">
+        <h1>Restoran</h1>
+        <p>Hoş geldiniz - Masa {{ masa.masaNo }}</p>
+        <a href="#sepet">Sepetim</a>
+    </header>
+
+    <main class="musteri_icerik">
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <form action="/siparis_olustur/{{ masa.masaID }}"
+              method="post" id="siparis_formu">
+
+            {% for kategori in kategoriler %}
+
+                <h2>{{ kategori.kategoriAdi }}</h2>
+
+                <div class="menu_urunleri">
+
+                    {% for urun in urunler %}
+
+                        {% if urun.kategoriID == kategori.kategoriID %}
+
+                            <article class="menu_urun">
+
+                                {% if urun.fotoUrl %}
+                                    <img src="/static/images/{{ urun.fotoUrl|urlencode }}"
+                                         alt="{{ urun.urunAdi }}"
+                                         onerror="this.style.display='none'">
+                                {% endif %}
+
+                                <h3>{{ urun.urunAdi }}</h3>
+
+                                <p>{{ urun.aciklama or '' }}</p>
+
+                                <strong>{{ urun.fiyat }} ₺</strong>
+
+                                <label>Adet
+
+                                    <input class="adet"
+                                           type="number"
+                                           name="adet_{{ urun.urunID }}"
+                                           value="0"
+                                           min="0"
+                                           max="99"
+                                           step="1"
+                                           data-ad="{{ urun.urunAdi }}"
+                                           data-fiyat="{{ urun.fiyat }}"
+                                           oninput="sepetGuncelle()">
+
+                                </label>
+
+                                <button type="button"
+                                        onclick="sepeteEkle(this)">
+                                    Sepete Ekle +
+                                </button>
+
+                            </article>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <section class="sepet" id="sepet">
+
+                <h2>Sepetim</h2>
+
+                <div id="sepet_listesi">
+                    Sepetiniz boş.
+                </div>
+
+                <h3>
+                    Toplam: <span id="toplam">0.00</span> ₺
+                </h3>
+
+                <button type="submit" id="siparis_buton">
+                    Sipariş Ver
+                </button>
+
+            </section>
+
+        </form>
+
+    </main>
+
+    <script src="/static/sepet.js"></script>
+
+</body>
+</html>

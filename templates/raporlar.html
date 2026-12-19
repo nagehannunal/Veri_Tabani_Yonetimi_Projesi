@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Raporlar</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+    <div class="menu">
+        <h2>Restoran</h2>
+        <p>{{ session['ad'] }} - {{ session['rol'] }}</p>
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Kasa' %}
+            <p><a href="/index.html">Genel Bakış</a></p>
+            <p><a href="/siparisler.html">Siparişler / Kasa</a></p>
+            <p><a href="/masalar.html">Masalar</a></p>
+            <p><a href="/rezervasyonlar">Rezervasyonlar</a></p>
+            <p><a href="/raporlar.html">Raporlar</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Mutfak' %}
+            <p><a href="/mutfak.html">Mutfak</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' %}
+            <p><a href="/menu.html">Menü Yönetimi</a></p>
+        {% endif %}
+
+        <form action="/cikis" method="post">
+            <button>Çıkış yap</button>
+        </form>
+    </div>
+
+    <main class="icerik">
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <h1>Raporlar</h1>
+
+        <div class="raporlar">
+
+            <div class="rapor">
+                <h3>Günlük Ciro</h3>
+                <p>{{ ciro }} ₺</p>
+            </div>
+
+            <div class="rapor">
+                <h3>Bugünkü Sipariş</h3>
+                <p>{{ toplam }}</p>
+            </div>
+
+            <div class="rapor">
+
+                <h3>Ayın Favori Ürünü</h3>
+
+                {% if satislar %}
+                    <p>{{ satislar[0][0] }} ({{ satislar[0][1] }} adet)</p>
+                {% else %}
+                    <p>Henüz satış yok.</p>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="rapor_listesi">
+
+            <h2>Bu Ayın Ödenmiş Satışları</h2>
+
+            <table>
+
+                <tr>
+                    <th>Ürün</th>
+                    <th>Adet</th>
+                    <th>Toplam Tutar</th>
+                </tr>
+
+                {% for ad, adet, tutar in satislar %}
+
+                    <tr>
+                        <td>{{ ad }}</td>
+                        <td>{{ adet }}</td>
+                        <td>{{ tutar }} ₺</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="3">Henüz satış yok.</td>
+                    </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <div class="rapor_listesi">
+
+            <h2>Ödeme Geçmişi</h2>
+
+            <table>
+
+                <tr>
+                    <th>Sipariş</th>
+                    <th>Masa</th>
+                    <th>Tutar</th>
+                    <th>Ödeme Türü</th>
+                    <th>Tarih</th>
+                </tr>
+
+                {% for id, masa, tutar, odeme, tarih in gecmis %}
+
+                    <tr>
+                        <td>{{ id }}</td>
+                        <td>{{ masa }}</td>
+                        <td>{{ tutar }} ₺</td>
+                        <td>{{ odeme }}</td>
+                        <td>{{ tarih }}</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5">Henüz ödeme yok.</td>
+                    </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mutfak Yönetimi</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+    <div class="menu">
+        <h2>Restoran</h2>
+        <p>{{ session['ad'] }} - {{ session['rol'] }}</p>
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Kasa' %}
+            <p><a href="/index.html">Genel Bakış</a></p>
+            <p><a href="/siparisler.html">Siparişler / Kasa</a></p>
+            <p><a href="/masalar.html">Masalar</a></p>
+            <p><a href="/rezervasyonlar">Rezervasyonlar</a></p>
+            <p><a href="/raporlar.html">Raporlar</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' or session['rol'] == 'Mutfak' %}
+            <p><a href="/mutfak.html">Mutfak</a></p>
+        {% endif %}
+
+        {% if session['rol'] == 'Admin' %}
+            <p><a href="/menu.html">Menü Yönetimi</a></p>
+        {% endif %}
+
+        <form action="/cikis" method="post">
+            <button>Çıkış yap</button>
+        </form>
+    </div>
+
+    <main class="icerik">
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <h1>Mutfak Yönetimi</h1>
+
+        <p><a href="/mutfak.html">Siparişleri Yenile</a></p>
+
+        <div class="siparisler">
+
+            {% for id, masa, toplam, durum, tarih in siparisler %}
+
+                <div class="siparis">
+
+                    <h3>Masa {{ masa }}</h3>
+
+                    <p>Sipariş #{{ id }} - {{ tarih }}</p>
+
+                    <ul>
+
+                        {% for siparis_id, ad, adet, fiyat in detaylar %}
+
+                            {% if siparis_id == id %}
+                                <li>{{ adet }} x {{ ad }}</li>
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </ul>
+
+                    <form action="/siparis_durum/{{ id }}" method="post">
+
+                        {% if durum == 'Bekliyor' %}
+
+                            <p>Bekliyor</p>
+
+                            <button name="durum" value="Hazirlaniyor">
+                                Hazırlamaya Başla
+                            </button>
+
+                        {% else %}
+
+                            <p>Hazırlanıyor</p>
+
+                            <button name="durum" value="Hazir">
+                                Hazır
+                            </button>
+
+                        {% endif %}
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <p>Hazırlanacak sipariş yok.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

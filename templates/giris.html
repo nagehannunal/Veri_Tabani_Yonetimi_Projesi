@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="musteri_body">
+
+    <main class="giris_karti">
+        <h1>Restoran Yönetimi</h1>
+        <p>Personel girişi</p>
+
+        {% for mesaj in get_flashed_messages() %}
+            <p class="mesaj">{{ mesaj }}</p>
+        {% endfor %}
+
+        <form method="post">
+
+            <div class="alan">
+                <label>Kullanıcı adı</label>
+                <input name="kullanici" required>
+            </div>
+
+            <div class="alan">
+                <label>Şifre</label>
+                <input type="password" name="sifre" required>
+            </div>
+
+            <button>Giriş yap</button>
+
+        </form>
+    </main>
+
+</body>
+</html>
