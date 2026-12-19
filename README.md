@@ -39,7 +39,8 @@ Veri Tabanı: Proje veri tabanı 8 tablodan oluşmaktadır.
 <p align="center">
   <img width="750" alt="ER Diyagramı" src="https://github.com/user-attachments/assets/f2c3b31f-959d-403d-9469-62e8c83a9b69" />
 </p>
-## Uygulama Arayüzü
+
+### Uygulama Arayüzü
 
 ### Personel Giriş Ekranı
 
