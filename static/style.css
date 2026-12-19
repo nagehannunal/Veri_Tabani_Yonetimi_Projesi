@@ -1,0 +1,606 @@
+/* GENEL AYARLAR */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f6f6f3;
+    color: #35332f;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin: 20px 0 15px;
+}
+
+h3 {
+    margin-bottom: 10px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+a {
+    color: #8a693b;
+    text-decoration: none;
+}
+
+button, .buton {
+    background-color: #987744;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    display: inline-block;
+}
+
+button:hover, .buton:hover {
+    background-color: #7e6135;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #d7d5d0;
+    border-radius: 6px;
+    background-color: white;
+    font: inherit;
+}
+
+.mesaj {
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: #f2ead9;
+    border-radius: 6px;
+}
+
+
+/* SOL MENÜ */
+
+.menu {
+    width: 280px;
+    height: 100vh;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: #2b2625;
+    color: #f1eee9;
+    padding: 30px 25px;
+}
+
+.menu h2 {
+    margin: 0 0 15px;
+}
+
+.menu p {
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+.menu a {
+    color: #f1eee9;
+    display: block;
+}
+
+.menu a:hover {
+    color: #e6c58b;
+}
+
+.menu form {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.menu button {
+    width: 100%;
+}
+
+
+/* SAĞ İÇERİK ALANI */
+
+.icerik {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 25px;
+}
+
+
+/* GENEL BAKIŞ VE RAPOR KARTLARI */
+
+.ozetler, .raporlar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.ozet, .rapor {
+    flex: 1;
+    min-width: 160px;
+    padding: 22px;
+    background-color: white;
+    border: 1px solid #cdbf95d8;
+    border-radius: 8px;
+}
+
+.ozet h3, .rapor h3 {
+    color: #6c655c;
+    font-size: 14px;
+}
+
+.ozet p, .rapor p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/* MASALAR */
+
+.masalar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.masa {
+    background-color: white;
+    border: 1px solid #e2e0da;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+}
+
+.masa p {
+    color: #6c655c;
+    margin: 8px 0;
+}
+
+.masa span, .durum {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+.bos {
+    background-color: #e6f2e8;
+    color: #326441;
+}
+
+.dolu {
+    background-color: #f9e6e4;
+    color: #a43e38;
+}
+
+.rezerve {
+    background-color: #f4ead6;
+    color: #85632e;
+}
+
+.qr {
+    display: block;
+    width: 130px;
+    max-width: 100%;
+    margin: 15px auto;
+}
+
+
+/* ÜRÜN VE REZERVASYON FORMLARI */
+
+.urun_yonetimi, .urun_listesi, .rapor_listesi {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #e2e0da;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.urun_yonetimi h2,
+.urun_listesi h2,
+.rapor_listesi h2 {
+    margin-top: 0;
+}
+
+.urun_ekleme {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+
+.alan label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.alan input,
+.alan select,
+.alan textarea {
+    width: 100%;
+}
+
+.alan textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+.satir_form {
+    display: inline-block;
+    margin-left: 5px;
+}
+
+.kategori_satir,
+.kategori_satir form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+
+/* TABLOLAR */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e8e6e1;
+}
+
+th {
+    background-color: #f0ede6;
+    color: #514b40;
+}
+
+
+/* MUTFAK VE KASA */
+
+.siparisler, .siparisler-yonetim {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.siparis, .siparis-karti {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #e2e0da;
+    border-radius: 10px;
+}
+
+.siparis p, .siparis-karti p {
+    margin-bottom: 10px;
+}
+
+.siparis ul {
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.siparis li {
+    margin-bottom: 6px;
+}
+
+.siparis-no {
+    font-size: 13px;
+    color: #6c655c;
+}
+
+.durum {
+    background-color: #f0ede6;
+    color: #78633e;
+}
+
+.siparis-urun-listesi {
+    list-style: none;
+    padding: 10px 0;
+    margin: 10px 0;
+    border-top: 1px solid #e2e0da;
+    border-bottom: 1px solid #e2e0da;
+}
+
+.siparis-urun-listesi li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.siparis-karti form {
+    margin-top: 15px;
+}
+
+.odeme-secim {
+    width: 100%;
+    margin: 8px 0;
+}
+
+.btn-tamamla {
+    width: 100%;
+}
+
+
+/* GİRİŞ EKRANI */
+
+.musteri_body {
+    display: block;
+}
+
+.giris_karti {
+    width: 90%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 45px;
+    background-color: white;
+    border: 1px solid #e2e0da;
+    border-radius: 14px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.giris_karti h1 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.giris_karti p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.giris_karti .alan {
+    margin: 20px 0;
+}
+
+.giris_karti input {
+    padding: 14px;
+    font-size: 16px;
+}
+
+.giris_karti button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+
+/* MÜŞTERİ MENÜSÜ */
+
+.musteri_baslik {
+    background-color: #2b2625;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.musteri_baslik h1 {
+    margin-bottom: 10px;
+}
+
+.musteri_baslik a {
+    display: inline-block;
+    color: #e6c58b;
+    margin-top: 12px;
+}
+
+.musteri_icerik {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.menu_urunleri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.menu_urun {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 15px;
+    border: 1px solid #e2e0da;
+    border-radius: 10px;
+}
+
+.menu_urun img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    background-color: #f6f6f3;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.menu_urun p {
+    color: #6c655c;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.menu_urun strong {
+    color: #8a693b;
+    margin-top: auto;
+}
+
+.menu_urun label {
+    display: block;
+    margin-top: 12px;
+}
+
+.menu_urun input {
+    width: 75px;
+}
+
+.menu_urun button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+/* SEPET */
+
+.sepet {
+    background-color: white;
+    padding: 20px;
+    margin-top: 25px;
+    border: 1px solid #e2e0da;
+    border-radius: 10px;
+}
+
+.sepet h2 {
+    margin-top: 0;
+}
+
+#sepet_listesi p {
+    padding: 8px 0;
+    border-bottom: 1px solid #e8e6e1;
+}
+
+.sepet h3 {
+    margin: 15px 0;
+}
+
+#siparis_buton {
+    width: 100%;
+}
+
+
+/* KASA SÜTUNLARI */
+
+.sayfa_baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.sayfa_baslik h1 {
+    margin: 0;
+}
+
+.kasa_sutunlar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.kasa_sutun {
+    background-color: #eeece7;
+    padding: 18px;
+    border-radius: 12px;
+    min-height: 300px;
+    min-width: 0;
+}
+
+.kasa_sutun h2 {
+    font-size: 17px;
+    margin-top: 0;
+}
+
+.kasa_sutun .siparis-karti {
+    margin-bottom: 15px;
+}
+
+.kasa_toplam {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.kasa_durum, .bos_sutun {
+    background-color: #f6f1e8;
+    color: #78633e;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+
+/* KÜÇÜK EKRANLAR */
+
+@media (max-width: 900px) {
+
+    .menu {
+        width: 220px;
+    }
+
+    .masalar, .kasa_sutunlar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+
+    body {
+        display: block;
+    }
+
+    .menu {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .icerik {
+        padding: 15px;
+    }
+
+    .urun_ekleme {
+        grid-template-columns: 1fr;
+    }
+
+    .menu_urunleri {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .masalar,
+    .siparisler,
+    .siparisler-yonetim,
+    .kasa_sutunlar {
+        grid-template-columns: 1fr;
+    }
+
+    .giris_karti {
+        position: static;
+        transform: none;
+        margin: 25px auto;
+        padding: 25px;
+    }
+}
